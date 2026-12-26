@@ -1,0 +1,37 @@
+[workspace]
+resolver = "2"
+members = ["crates/temel", "crates/kanit", "crates/zincir", "crates/randomx", "crates/cuzdan", "crates/depo", "crates/ag", "crates/dugum", "crates/btc", "uygulama/src-tauri"]
+# Uygulama ayrıca derlenir: `cargo test -p wh-uygulama`.
+default-members = ["crates/temel", "crates/kanit", "crates/zincir", "crates/randomx", "crates/cuzdan", "crates/depo", "crates/ag", "crates/dugum", "crates/btc"]
+
+[workspace.package]
+edition = "2021"
+license = "BSD-3-Clause"
+publish = false
+version = "0.1.0"
+
+[workspace.dependencies]
+blake3 = "1.8"
+sha2 = "0.11"
+rand = "0.10"
+postcard = { version = "1", default-features = false, features = ["alloc"] }
+p3-air = "=0.9.0-rc.2"
+p3-uni-stark = { version = "=0.9.0-rc.2", features = ["parallel"] }
+p3-fri = "=0.9.0-rc.2"
+p3-commit = "=0.9.0-rc.2"
+p3-merkle-tree = { version = "=0.9.0-rc.2", features = ["parallel"] }
+p3-symmetric = "=0.9.0-rc.2"
+p3-challenger = "=0.9.0-rc.2"
+p3-field = "=0.9.0-rc.2"
+p3-dft = { version = "=0.9.0-rc.2", features = ["parallel"] }
+p3-keccak = "=0.9.0-rc.2"
+p3-koala-bear = "=0.9.0-rc.2"
+p3-matrix = "=0.9.0-rc.2"
+p3-poseidon2 = "=0.9.0-rc.2"
+p3-poseidon2-air = "=0.9.0-rc.2"
+
+[profile.test]
+opt-level = 3
+
+[profile.release]
+debug = false

@@ -1,0 +1,21 @@
+[package]
+name = "wh-ag"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+wh-temel = { path = "../temel" }
+wh-kanit = { path = "../kanit" }
+wh-zincir = { path = "../zincir" }
+wh-depo = { path = "../depo" }
+ml-kem = { version = "0.3.8", features = ["hazmat", "zeroize"] }
+x25519-dalek = { version = "3.0.0", features = ["static_secrets", "zeroize"] }
+chacha20poly1305 = "0.11"
+zeroize = "1.9"
+rand.workspace = true
+primitive-types = "0.14"
+
+[dev-dependencies]
+wh-cuzdan = { path = "../cuzdan" }

@@ -1,0 +1,23 @@
+[package]
+name = "wh-cuzdan"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+wh-temel = { path = "../temel" }
+wh-kanit = { path = "../kanit" }
+wh-zincir = { path = "../zincir" }
+ml-kem = { version = "0.3.8", features = ["hazmat", "zeroize"] }
+x25519-dalek = { version = "3.0.0", features = ["static_secrets", "zeroize"] }
+chacha20poly1305 = "0.11"
+argon2 = "0.6"
+bip39 = "3.0"
+bech32 = "0.12"
+zeroize = { version = "1.9", features = ["zeroize_derive"] }
+rand.workspace = true
+p3-field.workspace = true
+
+[dev-dependencies]
+bech32 = "0.12"

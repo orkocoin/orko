@@ -1,0 +1,15 @@
+[package]
+name = "wh-depo"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+wh-temel = { path = "../temel" }
+wh-zincir = { path = "../zincir" }
+wh-kanit = { path = "../kanit" }
+
+[dev-dependencies]
+rand.workspace = true
+wh-cuzdan = { path = "../cuzdan" }

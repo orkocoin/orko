@@ -1,0 +1,6 @@
+/target/
+/araclar/
+/dagitim/
+node_modules/
+.impeccable/
+*.wh

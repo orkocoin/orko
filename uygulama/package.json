@@ -1,0 +1,6 @@
+{
+  "name": "orko-cuzdan",
+  "private": true,
+  "scripts": { "tauri": "tauri" },
+  "devDependencies": { "@tauri-apps/cli": "2.12.4" }
+}

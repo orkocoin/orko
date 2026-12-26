@@ -1,0 +1,25 @@
+[package]
+name = "wh-dugum"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Orko düğüm programı: zincir, disk, ağ, Tor, kazıcı ve cüzdan tek süreçte"
+
+[[bin]]
+name = "orko"
+path = "src/main.rs"
+
+[dependencies]
+wh-temel = { path = "../temel" }
+wh-zincir = { path = "../zincir" }
+wh-randomx = { path = "../randomx" }
+wh-cuzdan = { path = "../cuzdan" }
+wh-depo = { path = "../depo" }
+wh-ag = { path = "../ag" }
+wh-kanit = { path = "../kanit" }
+rand.workspace = true
+serde = { version = "1", features = ["derive"] }
+rpassword = "7"
+zeroize = "1.9"
+ctrlc = { version = "3", features = ["termination"] }

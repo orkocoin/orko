@@ -1,0 +1,16 @@
+[package]
+name = "wh-zincir"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+wh-temel = { path = "../temel" }
+wh-kanit = { path = "../kanit" }
+primitive-types = { version = "0.14", default-features = false, features = ["std"] }
+rayon = "1.12"
+sha2.workspace = true
+
+[dev-dependencies]
+rand.workspace = true

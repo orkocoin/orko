@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#211C13">
+<title>Orko</title>
+<link rel="stylesheet" href="stil.css">
+</head>
+<body data-ekran="yukleniyor" data-sekme="cuzdan">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Orko mark: the O, half under a veil (same idea as the veil that wipes off hidden values) -->
+    <symbol id="i-orko" viewBox="5.5 5.5 30 29"><circle class="orko-halka" cx="20" cy="20" r="9.6" fill="none" stroke="#EEE8D8" stroke-width="4.8"/><rect class="orko-ort" x="22.4" y="6.2" width="12.6" height="27.6" fill="#211C13" fill-opacity=".8"/></symbol>
+    <symbol id="i-gonder" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></g></symbol>
+    <symbol id="i-al" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M17 7 7 17"/><path d="M15 17H7V9"/></g></symbol>
+    <symbol id="i-kaz" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16"/><path d="M8 9h8M8 13h5M8 17h3"/></g></symbol>
+    <symbol id="i-durdur" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 6v12M15 6v12"/></g></symbol>
+    <symbol id="i-kalkan" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="12"/><path d="M6 10.5h12" stroke-width="3.2"/><path d="M6 14.5h7"/></g></symbol>
+    <symbol id="i-kar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M4 6h5l4 6h7M4 18h5l4-6"/><path d="m17 9 3 3-3 3"/></g></symbol>
+    <symbol id="i-goz" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></g></symbol>
+    <symbol id="i-goz-yok" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10h18" stroke-width="5"/><path d="M3 16h11"/></g></symbol>
+    <symbol id="i-kilit" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="10.5" width="14" height="10"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></g></symbol>
+    <symbol id="i-kopya" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11"/><path d="M15 9V4H4v11h5"/></g></symbol>
+    <symbol id="i-tamam" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-ipucu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v1M12 11v9"/><path d="M9 11h3"/></g></symbol>
+    <symbol id="i-ayar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7.5h9M18.5 7.5H20M4 16.5h3.5M12.5 16.5H20"/><rect x="13.5" y="5" width="5" height="5"/><rect x="7.5" y="14" width="5" height="5"/></g></symbol>
+    <symbol id="i-takas" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M4 8h14"/><path d="m15 4.5 3.5 3.5-3.5 3.5"/><path d="M20 16H6"/><path d="M9 12.5 5.5 16 9 19.5"/></g></symbol>
+    <symbol id="i-kapat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+    <symbol id="i-blok" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18"/><path d="M7.5 8h9M7.5 12h6M7.5 16h9" /></g></symbol>
+    <symbol id="i-saat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></symbol>
+    <symbol id="i-uyari" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4 21 19.5H3Z"/><path d="M12 10v4M12 16.5v1.5"/></g></symbol>
+    <symbol id="i-cuzdan" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="6" width="17" height="13"/><path d="M15 12.5h2"/></g></symbol>
+    <symbol id="i-akis" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6.5h16M4 12h16M4 17.5h10"/></g></symbol>
+    <symbol id="i-levha" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="3.5" width="7" height="7"/><rect x="13.5" y="3.5" width="7" height="7"/><rect x="3.5" y="13.5" width="7" height="7"/><rect x="13.5" y="13.5" width="7" height="7"/></g></symbol>
+    <symbol id="i-ara" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4.5 4.5"/></g></symbol>
+    <symbol id="i-dugum" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="6.5"/><rect x="4" y="13.5" width="16" height="6.5"/><path d="M11 7.25h5M11 16.75h5"/></g></symbol>
+    <symbol id="i-sol" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" d="m14.5 6-6 6 6 6"/></symbol>
+    <symbol id="i-sag" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" d="m9.5 6 6 6-6 6"/></symbol>
+    <symbol id="i-kucult" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M6 12h12"/></symbol>
+    <symbol id="i-buyut" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="i-onar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="6" y="8.5" width="9.5" height="9.5"/><path d="M9 8.5V6h9v9h-2.5"/></g></symbol>
+    <symbol id="i-kilit-acik" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="10.5" width="14" height="10"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 6.8-1.2"/></g></symbol>
+  </defs>
+</svg>
+
+<!-- ===================== TITLE BAR (drag area + window buttons) ===================== -->
+<header class="tb" data-tauri-drag-region>
+  <span class="tb-ad" data-tauri-drag-region><svg class="marka-isaret" aria-hidden="true"><use href="#i-orko"/></svg>Orko</span>
+  <span class="tb-ag" data-tauri-drag-region>Test network · coins here have no value</span>
+  <div class="tb-sag">
+    <button class="ikon-dugme tel-yalniz" id="gizleTel" aria-pressed="false" aria-label="Hide or show balance"><svg class="ik"><use href="#i-goz"/></svg></button>
+    <button class="ikon-dugme tel-yalniz" id="kalkanAcTel" aria-label="Privacy"><svg class="ik"><use href="#i-kalkan"/></svg></button>
+    <button class="ikon-dugme tel-yalniz" id="ayarAcTel" aria-label="Settings"><svg class="ik"><use href="#i-ayar"/></svg></button>
+  </div>
+  <div class="pencere" id="pencere">
+    <button id="pKucult" aria-label="Minimize"><svg class="ik"><use href="#i-kucult"/></svg></button>
+    <button id="pBuyut" aria-label="Maximize"><svg class="ik"><use href="#i-buyut"/></svg></button>
+    <button id="pKapat" class="kapat" aria-label="Close"><svg class="ik"><use href="#i-kapat"/></svg></button>
+  </div>
+</header>
+
+<!-- ===================== GATE ===================== -->
+<main class="kapi" id="kapi">
+  <section class="kapi-ekran" data-ad="karsilama">
+    <div class="kapi-kayit" id="kapiKristal"></div>
+    <h1 class="kapi-marka"><svg class="marka-isaret" aria-hidden="true"><use href="#i-orko"/></svg>Orko</h1>
+    <p class="kapi-alt">Private money on a network that only ever sees a sealed record. Your wallet lives on this device and nowhere else.</p>
+    <div class="kapi-eylem">
+      <button class="dugme birincil buyuk" data-git="yeni">Create a new wallet</button>
+      <button class="dugme ikincil buyuk" data-git="geriyukle">Restore from my 24 words</button>
+    </div>
+    <button class="bag test-agi">Join the Orko test network</button>
+    <button class="bag" data-git="katil">Join someone's test network</button>
+    <button class="bag" id="oncekiAg" hidden>Back to my previous network</button>
+  </section>
+
+  <section class="kapi-ekran" data-ad="yeni">
+    <button class="geri" data-git="karsilama"><svg class="ik"><use href="#i-sol"/></svg>Back</button>
+    <h2>These 24 words are your wallet</h2>
+    <p class="kapi-alt">Write them down in order and keep the paper somewhere safe. If you lose this device, these words bring your money back. Never show them to anyone and never take a screenshot.</p>
+    <div class="kelime-ortu" id="kelimeOrtu">
+      <ol class="kelimeler" id="kelimeler"></ol>
+    </div>
+    <div class="kapi-eylem yan">
+      <button class="dugme ikincil buyuk" id="kelimeGoster"><svg class="ik"><use href="#i-goz"/></svg>Show the words</button>
+      <button class="dugme birincil buyuk" id="kelimeYazdim" disabled>I wrote them down</button>
+    </div>
+  </section>
+
+  <section class="kapi-ekran" data-ad="dogrula">
+    <button class="geri" data-git="yeni"><svg class="ik"><use href="#i-sol"/></svg>Back</button>
+    <h2>Did you write them correctly?</h2>
+    <p class="kapi-alt">Look at your paper and type these three words.</p>
+    <form class="dogrula" id="dogrulaForm" autocomplete="off"></form>
+    <p class="hata" id="dogrulaHata" role="alert"></p>
+    <div class="kapi-eylem"><button class="dugme birincil buyuk" form="dogrulaForm">Check</button></div>
+  </section>
+
+  <section class="kapi-ekran" data-ad="geriyukle">
+    <button class="geri" data-git="karsilama"><svg class="ik"><use href="#i-sol"/></svg>Back</button>
+    <h2>Restore your wallet</h2>
+    <p class="kapi-alt">Type your 24 words in order, separated by spaces.</p>
+    <label class="alan">
+      <span class="alan-ad">Words <b id="kelimeSayac" class="sayac">0 / 24</b></span>
+      <textarea id="geriKelimeler" rows="5" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+    </label>
+    <p class="hata" id="geriHata" role="alert"></p>
+    <div class="kapi-eylem"><button class="dugme birincil buyuk" id="geriDevam" disabled>Continue</button></div>
+  </section>
+
+  <section class="kapi-ekran" data-ad="katil">
+    <button class="geri" data-git="kapi"><svg class="ik"><use href="#i-sol"/></svg>Back</button>
+    <h2>Join a test network</h2>
+    <p class="kapi-alt">Paste the join code from the other computer. You find it there on the Node page.</p>
+    <form id="katilForm" class="yigin" autocomplete="off">
+      <label class="alan"><span class="alan-ad">Join code</span><textarea id="katilKod" rows="3" spellcheck="false" autocapitalize="off" placeholder="orko:…"></textarea></label>
+      <p class="hata" id="katilHata" role="alert"></p>
+      <button class="dugme birincil buyuk" id="katilDugme">Join</button>
+    </form>
+    <p class="alan-ipucu">Each test network has its own chain and its own wallet file. To come back to an earlier one, use its code.</p>
+  </section>
+
+  <section class="kapi-ekran" data-ad="parola">
+    <button class="geri" id="parolaGeri"><svg class="ik"><use href="#i-sol"/></svg>Back</button>
+    <h2>Set a password for this device</h2>
+    <p class="kapi-alt">The password locks the wallet on this device. If you forget it, restore with your 24 words.</p>
+    <form id="parolaForm" class="yigin" autocomplete="off">
+      <label class="alan"><span class="alan-ad">Password</span><input type="password" id="parola1" minlength="8" required autocomplete="new-password"></label>
+      <div class="guc" id="parolaGuc"><i></i><i></i><i></i><i></i><span></span></div>
+      <label class="alan"><span class="alan-ad">Type it again</span><input type="password" id="parola2" required autocomplete="new-password"></label>
+      <p class="hata" id="parolaHata" role="alert"></p>
+      <button class="dugme birincil buyuk" id="parolaKur">Create wallet</button>
+    </form>
+  </section>
+
+  <section class="kapi-ekran" data-ad="ac">
+    <div class="kapi-kayit kucuk" id="acKristal"></div>
+    <h2>Welcome back</h2>
+    <form id="acForm" class="yigin" autocomplete="off">
+      <label class="alan"><span class="alan-ad">Password</span><input type="password" id="acParola" required autocomplete="current-password" autofocus></label>
+      <p class="hata" id="acHata" role="alert"></p>
+      <button class="dugme birincil buyuk" id="acDugme">Unlock</button>
+    </form>
+    <div class="kapi-baglar">
+      <button class="bag" data-git="geriyukle">Forgot the password? Restore from my words</button>
+      <button class="bag test-agi">Join the Orko test network</button>
+      <button class="bag" data-git="yeniag">Start a new test network</button>
+      <button class="bag" data-git="katil">Join another test network</button>
+    </div>
+  </section>
+
+  <section class="kapi-ekran" data-ad="yeniag">
+    <button class="geri" data-git="kapi"><svg class="ik"><use href="#i-sol"/></svg>Back</button>
+    <h2>Start a new test network</h2>
+    <p class="kapi-alt">Orko opens a fresh test network with its own chain, and you create a new wallet for it.</p>
+    <p class="alan-ipucu">Your current wallet and its network stay on this computer, untouched. You can go back to them from the start screen.</p>
+    <p class="hata" id="yeniAgHata" role="alert"></p>
+    <button class="dugme birincil buyuk" id="yeniAgDugme">Start the new network</button>
+  </section>
+  <div class="kapi-dugum" id="kapiDugum" role="status"></div>
+</main>
+
+<!-- ===================== APP ===================== -->
+<div class="uygulama" id="uygulama">
+
+  <aside class="ray" aria-label="Orko">
+    <div class="ray-marka" data-tauri-drag-region>
+      <b data-tauri-drag-region><svg class="marka-isaret" aria-hidden="true"><use href="#i-orko"/></svg>Orko</b>
+      <small id="rayAg" data-tauri-drag-region>Test network</small>
+    </div>
+    <nav class="ray-nav" aria-label="Sections">
+      <button data-sekme="cuzdan" aria-current="page">Home</button>
+      <button data-sekme="akis">Activity<span class="ray-rozet" id="akisRozet" hidden></span></button>
+      <button data-sekme="bloklar">Blocks</button>
+      <button data-sekme="gezgin">Explorer</button>
+      <button data-sekme="dugum">Node<span class="ray-ek" id="rayEs"></span></button>
+    </nav>
+    <div class="ray-alt">
+      <section class="ray-kaz" id="rayKaz" aria-label="Mining">
+        <div class="ray-kaz-ust"><b id="rayKazDurum">Mining is off</b><button class="ikon-dugme kucuk" id="kazAyarAc" aria-label="Mining settings"><svg class="ik"><use href="#i-ayar"/></svg></button></div>
+        <div class="ray-kaz-ray"><i id="rayKazBar"></i></div>
+        <span class="ray-kaz-alt" id="rayKazAlt">Every block you find pays you a reward.</span>
+      </section>
+      <button class="ray-kalkan" id="kalkanAc"><i class="ray-kalkan-cizgi" aria-hidden="true"></i><span><b>Privacy</b><small id="kalkanYazi">Connecting…</small></span></button>
+      <div class="ray-dugmeler">
+        <button class="ray-kucuk" id="ayarAc">Settings</button>
+        <button class="ray-kucuk" id="kilitleHizli"><svg class="ik"><use href="#i-kilit"/></svg>Lock</button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="govde">
+  <div class="uyarilar" id="uyarilar" role="alert"></div>
+  <div class="sayfalar">
+    <!-- HOME -->
+    <section class="sayfa sayfa-cuzdan" data-sayfa="cuzdan" aria-label="Home">
+      <section class="gizlilik-band" id="gizlilikBand" data-hal="bekliyor" aria-labelledby="gbBaslik">
+        <div class="gb-sol">
+          <h1 id="gbBaslik">Connecting privately…</h1>
+          <p id="gbYazi">Orko opens a Tor connection before anything leaves this computer.</p>
+          <ol class="gb-yol" id="gbYol" aria-hidden="true"><li>you</li><li>relay</li><li>relay</li><li>relay</li><li>network</li></ol>
+          <button type="button" class="gb-ayrinti" id="gbAyrinti">What stays private</button>
+        </div>
+        <button type="button" class="gb-fis" id="gbFis">
+          <span class="gb-fis-baslik" id="gbFisBaslik">What the network will see of a payment</span>
+          <span class="gb-satir"><span>from</span><i class="r" style="--w:62%"></i></span>
+          <span class="gb-satir"><span>to</span><i class="r" style="--w:74%"></i></span>
+          <span class="gb-satir"><span>amount</span><i class="r" style="--w:30%"></i></span>
+          <span class="gb-satir"><span>note</span><i class="r" style="--w:44%"></i></span>
+          <span class="gb-satir gb-acik" id="gbFisAcik">proof checked · fee the same for everyone</span>
+        </button>
+      </section>
+
+      <section class="para" aria-label="Balance">
+        <div class="para-sol">
+          <p class="lbl">Balance</p>
+          <button class="bakiye" id="bakiye" aria-pressed="false" aria-label="Hide or show balance">
+            <span class="bakiye-sayi kr"><span id="bakiyeTam">0</span><span class="kesir" id="bakiyeKesir">.0000</span></span>
+            <span class="bakiye-birim">ORKO</span>
+            <svg class="ik goz"><use href="#i-goz"/></svg>
+          </button>
+          <div class="yarilar" id="yarilar" aria-hidden="true"><i class="y-harca"></i><i class="y-bekle"></i></div>
+          <p class="bakiye-alt">
+            <span>Spendable now <b class="tutar kr" id="harcanabilir">0.00</b></span>
+            <span id="olgunlasanSatir" hidden>Maturing <b class="tutar kr" id="olgunlasan">0.00</b></span>
+            <span id="kilitliSatir" hidden>On the way <b class="tutar kr" id="kilitli">0.00</b></span>
+          </p>
+        </div>
+        <div class="eylemler" role="group" aria-label="Actions">
+          <button class="dugme birincil buyuk" data-ac="gonder"><svg class="ik"><use href="#i-gonder"/></svg>Send</button>
+          <button class="dugme ikincil buyuk" data-ac="al"><svg class="ik"><use href="#i-al"/></svg>Receive</button>
+          <button class="dugme ikincil buyuk" data-ac="takas"><svg class="ik"><use href="#i-takas"/></svg>Swap</button>
+          <button class="dugme ikincil buyuk kaz-dugme" data-ac="kaz" id="kazEylem"><svg class="ik"><use href="#i-kaz"/></svg><span>Start mining</span></button>
+        </div>
+      </section>
+
+      <section class="son" aria-labelledby="sonBaslik">
+        <div class="son-ust"><h2 id="sonBaslik">Recent</h2><button class="bag" data-sekme="akis">All activity</button></div>
+        <ol class="ev-satirlar" id="evSatirlar"></ol>
+      </section>
+    </section>
+
+    <!-- ACTIVITY -->
+    <section class="sayfa sayfa-akis" data-sayfa="akis" aria-labelledby="akisBaslik">
+      <div class="akis">
+        <div class="sayfa-ust">
+          <h1 id="akisBaslik">Activity</h1>
+          <div class="sayfalayici" id="akisSayfa">
+            <button class="yeni-rozet" id="akisYeni" hidden></button>
+            <button class="ikon-dugme kucuk" data-yon="-1" aria-label="Newer"><svg class="ik"><use href="#i-sol"/></svg></button>
+            <span class="sayfa-no" id="akisSayfaNo">1 / 1</span>
+            <button class="ikon-dugme kucuk" data-yon="1" aria-label="Older"><svg class="ik"><use href="#i-sag"/></svg></button>
+          </div>
+        </div>
+        <div class="akis-pencere" id="akisPencere">
+          <ol class="olaylar" id="olaylar" aria-live="polite"></ol>
+        </div>
+        <p class="akis-ipucu" id="akisIpucu"></p>
+      </div>
+    </section>
+
+    <!-- BLOCKS -->
+    <section class="sayfa sayfa-bloklar" data-sayfa="bloklar" aria-labelledby="blBaslik">
+      <div class="bl">
+        <figure class="bl-kahraman">
+          <div class="bl-kristal" id="blKristal"></div>
+          <figcaption id="blYazi">&nbsp;</figcaption>
+          <dl class="bl-sayilar">
+            <div><dt>Height</dt><dd id="blYuk">0</dd></div>
+            <div><dt>Usual wait</dt><dd id="blSonraki">–</dd></div>
+            <div><dt>Waiting</dt><dd id="blHavuz">0</dd></div>
+          </dl>
+          <button class="dugme ikincil kaz-dugme" id="blKaz"><svg class="ik"><use href="#i-kaz"/></svg><span>Start mining</span></button>
+        </figure>
+        <div class="bl-galeri">
+          <div class="sayfa-ust">
+            <h1 id="blBaslik">Blocks</h1>
+            <div class="sayfalayici" id="blSayfa">
+              <button class="ikon-dugme kucuk" data-yon="-1" aria-label="Newer"><svg class="ik"><use href="#i-sol"/></svg></button>
+              <span class="sayfa-no" id="blSayfaNo">1 / 1</span>
+              <button class="ikon-dugme kucuk" data-yon="1" aria-label="Older"><svg class="ik"><use href="#i-sag"/></svg></button>
+            </div>
+          </div>
+          <ol class="bl-levhalar" id="blLevhalar"></ol>
+          <p class="bl-not">Each block is drawn from its own hash, so no two records look alike. The reward and fees are public; the payments inside are sealed.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPLORER -->
+    <section class="sayfa sayfa-gezgin" data-sayfa="gezgin" aria-labelledby="gzBaslik">
+      <div class="gz">
+        <div class="sayfa-ust">
+          <h1 id="gzBaslik">Explorer</h1>
+          <form class="gz-ara" id="gzAra" role="search">
+            <svg class="ik"><use href="#i-ara"/></svg>
+            <input id="gzAraGirdi" placeholder="Block number, block hash or transaction ID" spellcheck="false" autocomplete="off" aria-label="Search">
+          </form>
+        </div>
+        <dl class="gz-istatistik" id="gzIstatistik"></dl>
+        <div class="gz-govde">
+          <section class="gz-liste" aria-label="Latest blocks">
+            <div class="gz-tablo-kutu" id="gzTabloKutu">
+              <table class="gz-tablo">
+                <thead><tr><th>Block</th><th>Age</th><th class="sag">Txs</th><th class="sag">Size</th><th class="sag">Reward</th><th>Hash</th></tr></thead>
+                <tbody id="gzSatirlar"></tbody>
+              </table>
+            </div>
+            <div class="sayfalayici" id="gzSayfa">
+              <button class="ikon-dugme kucuk" data-yon="-1" aria-label="Newer"><svg class="ik"><use href="#i-sol"/></svg></button>
+              <span class="sayfa-no" id="gzSayfaNo">1</span>
+              <button class="ikon-dugme kucuk" data-yon="1" aria-label="Older"><svg class="ik"><use href="#i-sag"/></svg></button>
+            </div>
+          </section>
+          <section class="gz-ayrinti" id="gzAyrinti" aria-live="polite">
+            <div class="gz-bos"><svg class="ik"><use href="#i-blok"/></svg><b>Pick a block</b><span>Click a row to see what the chain stores for it.</span></div>
+          </section>
+        </div>
+        <p class="gz-gizlilik">The explorer reads only the node on this device. Nobody learns what you look at, and amounts, senders and receivers are never on the chain.</p>
+      </div>
+    </section>
+
+    <!-- NODE -->
+    <section class="sayfa sayfa-dugum" data-sayfa="dugum" aria-labelledby="dgSayfaBaslik">
+      <div class="dugum">
+        <div class="sayfa-ust"><h1 id="dgSayfaBaslik">Node</h1><span class="durum-hap iyi" id="dgDurum">Running</span></div>
+        <div class="dugum-izgara">
+          <section class="panel" aria-labelledby="dgBaslik">
+            <h2 id="dgBaslik">This node</h2>
+            <dl class="bilgi-liste" id="dgListe"></dl>
+          </section>
+          <section class="panel" aria-labelledby="agBaslik">
+            <h2 id="agBaslik">Network</h2>
+            <dl class="bilgi-liste" id="agListe"></dl>
+          </section>
+          <section class="panel" aria-labelledby="cihazBaslik">
+            <h2 id="cihazBaslik">This device</h2>
+            <dl class="bilgi-liste" id="cihazListe"></dl>
+            <div class="olcum" id="olcCpu"><div class="olcum-ust"><span>Processor</span><b></b></div><div class="olcum-ray"><i class="tum"></i><i class="biz"></i></div><small></small></div>
+            <div class="olcum" id="olcBellek"><div class="olcum-ust"><span>Memory</span><b></b></div><div class="olcum-ray"><i class="tum"></i><i class="biz"></i></div><small></small></div>
+            <div class="olcum" id="olcDisk"><div class="olcum-ust"><span>Disk</span><b></b></div><div class="olcum-ray"><i class="tum"></i><i class="biz"></i></div><small></small></div>
+          </section>
+          <section class="panel bag-panel" aria-labelledby="bagBaslik">
+            <h2 id="bagBaslik">Connect another computer</h2>
+            <p class="panel-not">Install Orko there, choose “Join someone's test network” and paste this code. It contains this node's Tor address, not your IP address or your wallet.</p>
+            <div class="satir"><input id="dgKod" readonly aria-label="Join code" placeholder="Not available yet"><button type="button" class="dugme ikincil" id="dgKodKopya" disabled>Copy</button></div>
+            <form class="satir" id="dgEsForm" autocomplete="off"><input id="dgEs" spellcheck="false" autocapitalize="off" aria-label="Tor address of another node" placeholder="Another node's code or Tor address"><button class="dugme ikincil">Add node</button></form>
+            <p class="hata" id="dgEsHata" role="alert"></p>
+          </section>
+        </div>
+      </div>
+    </section>
+  </div>
+  </div>
+</div>
+
+<nav class="alt-sekmeler" aria-label="Sections">
+  <button data-sekme="cuzdan" aria-current="page"><svg class="ik"><use href="#i-cuzdan"/></svg>Home</button>
+  <button data-sekme="akis"><svg class="ik"><use href="#i-akis"/></svg>Activity</button>
+  <button data-sekme="bloklar"><svg class="ik"><use href="#i-levha"/></svg>Blocks</button>
+  <button data-sekme="gezgin"><svg class="ik"><use href="#i-ara"/></svg>Explorer</button>
+  <button data-sekme="dugum"><svg class="ik"><use href="#i-dugum"/></svg>Node</button>
+</nav>
+
+<!-- ===================== SEND ===================== -->
+<dialog class="levha" id="gonderLevha" aria-labelledby="gonderBaslik">
+  <form method="dialog" class="levha-ic" id="gonderForm" autocomplete="off" novalidate>
+    <header class="levha-ust"><h2 id="gonderBaslik">Send</h2><button class="ikon-dugme" value="iptal" formnovalidate aria-label="Close"><svg class="ik"><use href="#i-kapat"/></svg></button></header>
+    <label class="alan">
+      <span class="alan-ad">Recipient's address</span>
+      <textarea id="gAdres" autofocus rows="2" spellcheck="false" autocapitalize="off" placeholder="Paste an address or payment link that starts with orko"></textarea>
+      <span class="adres-durum" id="gAdresDurum" aria-live="polite"></span>
+    </label>
+    <label class="alan">
+      <span class="alan-ad">Amount <button type="button" class="bag kucuk" id="gTumu">Send all</button></span>
+      <span class="tutar-girdi"><input id="gTutar" inputmode="decimal" placeholder="0.00"><span>ORKO</span></span>
+      <span class="alan-ipucu">Spendable: <b class="tutar" id="gHarcanabilir">0.00</b></span>
+    </label>
+    <p class="ucret-satir">Fee <b class="tutar" id="gUcret">0.001</b> <span>Everyone pays the same fee, so fees never tell payments apart.</span></p>
+    <label class="alan">
+      <span class="alan-ad">Note <span class="sayac" id="gNotSayac">0 / 128</span></span>
+      <input id="gNot" maxlength="128" placeholder="Optional. Only the recipient can read it.">
+    </label>
+    <p class="ozet-satir" id="gOzet"></p>
+    <p class="hata" id="gHata" role="alert"></p>
+    <button class="dugme birincil buyuk" id="gGonder" value="gonder"><span class="etiket">Send</span></button>
+  </form>
+</dialog>
+
+<!-- ===================== RECEIVE ===================== -->
+<dialog class="levha" id="alLevha" aria-labelledby="alBaslik">
+  <form method="dialog" class="levha-ic">
+    <header class="levha-ust"><h2 id="alBaslik">Receive</h2><button class="ikon-dugme" aria-label="Close"><svg class="ik"><use href="#i-kapat"/></svg></button></header>
+    <p class="kapi-alt">Give this address to the person paying you. You can reuse it every time; nobody outside can link your payments together.</p>
+    <div class="qr" id="alQr" aria-label="QR code of your address" role="img"></div>
+    <p class="kisa-adres" id="alKisa">…</p>
+    <details class="al-istek" id="alIstek">
+      <summary>Ask for an exact amount</summary>
+      <label class="alan">
+        <span class="alan-ad">Amount</span>
+        <span class="tutar-girdi"><input id="alTutar" inputmode="decimal" placeholder="0.00" autocomplete="off"><span>ORKO</span></span>
+      </label>
+      <label class="alan">
+        <span class="alan-ad">Note <span class="sayac" id="alNotSayac">0 / 128</span></span>
+        <input id="alNot" maxlength="128" autocomplete="off" placeholder="Optional, like an order number">
+      </label>
+      <p class="alan-ipucu" id="alIstekIpucu">The code and the copied link carry the amount and note. The payer's app fills them in.</p>
+    </details>
+    <div class="al-kayit" id="alKayit" hidden>
+      <p class="alan-ipucu" id="alKayitYazi"></p>
+      <button type="button" class="dugme birincil buyuk" id="alKaydol" hidden>Turn on receiving</button>
+      <p class="hata" id="alHata" role="alert"></p>
+    </div>
+    <button type="button" class="dugme ikincil buyuk" id="alKopya" autofocus><svg class="ik"><use href="#i-kopya"/></svg><span>Copy address</span></button>
+    <button type="button" class="bag kasa-giris" id="kasaAc">Take a payment in shop mode</button>
+  </form>
+</dialog>
+
+<!-- ===================== SHOP MODE ===================== -->
+<dialog class="levha genis kasa" id="kasaLevha" aria-labelledby="kasaBaslik">
+  <form method="dialog" class="levha-ic" id="kasaForm" autocomplete="off" novalidate>
+    <header class="levha-ust"><h2 id="kasaBaslik">Shop mode</h2><button class="ikon-dugme" value="iptal" formnovalidate aria-label="Close"><svg class="ik"><use href="#i-kapat"/></svg></button></header>
+    <div class="kasa-giris-alan" id="kasaGiris">
+      <label class="alan">
+        <span class="alan-ad">Amount to charge</span>
+        <span class="tutar-girdi buyuk"><input id="kasaTutar" inputmode="decimal" placeholder="0.00"><span>ORKO</span></span>
+      </label>
+      <label class="alan">
+        <span class="alan-ad">Sale reference</span>
+        <input id="kasaNot" maxlength="64">
+        <span class="alan-ipucu">Travels with the payment, so this sale is matched even if several customers pay at once.</span>
+      </label>
+      <p class="hata" id="kasaHata" role="alert"></p>
+      <button type="button" class="dugme birincil buyuk" id="kasaGoster">Show the code to the customer</button>
+    </div>
+    <div class="kasa-ekran" id="kasaEkran" hidden>
+      <div class="qr buyuk" id="kasaQr" role="img" aria-label="QR code of this sale"></div>
+      <div class="kasa-bilgi">
+        <p class="kasa-tutar"><b id="kasaTutarYaz">0.00</b> ORKO</p>
+        <p class="kasa-ref" id="kasaRefYaz"></p>
+        <p class="kasa-durum" id="kasaDurum" data-hal="bekliyor" aria-live="polite">Waiting for the payment…</p>
+        <p class="alan-ipucu" id="kasaIpucu">Ask the customer to scan this code with the Orko app.</p>
+        <button type="button" class="dugme ikincil buyuk" id="kasaYeni">New sale</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<!-- ===================== SWAP ===================== -->
+<dialog class="levha genis" id="takasLevha" aria-labelledby="takasBaslik">
+  <form method="dialog" class="levha-ic" id="takasForm" autocomplete="off" novalidate>
+    <header class="levha-ust"><h2 id="takasBaslik">Swap with bitcoin</h2><button class="ikon-dugme" value="iptal" formnovalidate aria-label="Close"><svg class="ik"><use href="#i-kapat"/></svg></button></header>
+    <p class="kapi-alt">Trade ORKO and bitcoin directly with one other person. Both sides' coins are locked so the trade either completes or each side gets its own coins back. Nobody in between holds anything.</p>
+    <div class="goz-ayar tk-sekmeler" role="tablist" aria-label="Swap">
+      <button type="button" role="tab" data-tk="liste" aria-pressed="true" aria-selected="true">Your swaps <span class="tk-sayi" id="tkSayi"></span></button>
+      <button type="button" role="tab" data-tk="yap" aria-pressed="false" aria-selected="false">Make an offer</button>
+      <button type="button" role="tab" data-tk="kod" aria-pressed="false" aria-selected="false">Use a code</button>
+    </div>
+
+    <section class="tk-bolum" data-tk-bolum="liste" role="tabpanel" aria-label="Your swaps">
+      <p class="tk-uyari" id="tkUyari" hidden></p>
+      <ol class="tk-liste" id="tkListe"></ol>
+      <div class="tk-bos" id="tkBos" hidden>
+        <p><b>No swaps yet.</b> Make an offer and send its code to the person you are trading with, or paste a code they sent you.</p>
+        <div class="tk-bos-eylem">
+          <button type="button" class="dugme birincil" data-tk-git="yap">Make an offer</button>
+          <button type="button" class="dugme ikincil" data-tk-git="kod">Use a code</button>
+        </div>
+      </div>
+      <details class="al-istek tk-sunucu">
+        <summary>Bitcoin server</summary>
+        <label class="alan">
+          <span class="alan-ad">Your own Electrum server</span>
+          <span class="satir"><input id="tkSunucu" spellcheck="false" autocapitalize="off" placeholder="host:port, or an .onion address"><button type="button" class="dugme ikincil" id="tkSunucuKaydet">Save</button></span>
+          <span class="alan-ipucu" id="tkSunucuIpucu">Optional. Orko reaches Bitcoin servers through Tor and checks every payment against the block's proof of work, so a server can't fake one.</span>
+        </label>
+      </details>
+    </section>
+
+    <section class="tk-bolum" data-tk-bolum="yap" role="tabpanel" aria-label="Make an offer" hidden>
+      <div class="alan">
+        <span class="alan-ad">I want to</span>
+        <div class="goz-ayar" role="group" aria-label="Direction" id="tkYon">
+          <button type="button" data-yon="satici" aria-pressed="true">Sell ORKO for bitcoin</button>
+          <button type="button" data-yon="alici" aria-pressed="false">Buy ORKO with bitcoin</button>
+        </div>
+      </div>
+      <div class="tk-iki">
+        <label class="alan">
+          <span class="alan-ad" id="tkOrkoAd">You give</span>
+          <span class="tutar-girdi"><input id="tkOrko" inputmode="decimal" placeholder="0.00"><span>ORKO</span></span>
+        </label>
+        <label class="alan">
+          <span class="alan-ad" id="tkBtcAd">You get</span>
+          <span class="tutar-girdi"><input id="tkBtc" inputmode="decimal" placeholder="0.00000000"><span>BTC</span></span>
+        </label>
+      </div>
+      <div class="alan">
+        <span class="alan-ad">Bitcoin network</span>
+        <div class="goz-ayar" role="group" aria-label="Bitcoin network" id="tkAg">
+          <button type="button" data-ag="bitcoin" aria-pressed="true">Bitcoin</button>
+          <button type="button" data-ag="testnet" aria-pressed="false">Testnet</button>
+        </div>
+      </div>
+      <label class="alan">
+        <span class="alan-ad">Your Bitcoin address</span>
+        <input id="tkHedef" spellcheck="false" autocapitalize="off" class="rakam-girdi" placeholder="bc1…">
+        <span class="alan-ipucu" id="tkHedefIpucu">The bitcoin you get arrives here.</span>
+      </label>
+      <p class="ozet-satir" id="tkOzet"></p>
+      <p class="hata" id="tkYapHata" role="alert"></p>
+      <button class="dugme birincil buyuk" id="tkYapDugme" value="yap"><span class="etiket">Create the offer code</span></button>
+    </section>
+
+    <section class="tk-bolum" data-tk-bolum="kod" role="tabpanel" aria-label="Use a code" hidden>
+      <label class="alan">
+        <span class="alan-ad">Code</span>
+        <textarea id="tkKodGir" rows="4" spellcheck="false" autocapitalize="off" placeholder="Paste an offer code (orkoteklif1…) or a reply code (orkokabul1…)"></textarea>
+        <span class="adres-durum" id="tkKodDurum" aria-live="polite"></span>
+      </label>
+      <div class="tk-kabul" id="tkKabul" hidden>
+        <p class="ozet-satir" id="tkKabulOzet"></p>
+        <label class="alan">
+          <span class="alan-ad">Your Bitcoin address</span>
+          <input id="tkKabulHedef" spellcheck="false" autocapitalize="off" class="rakam-girdi">
+          <span class="alan-ipucu" id="tkKabulIpucu"></span>
+        </label>
+      </div>
+      <p class="hata" id="tkKodHata" role="alert"></p>
+      <button class="dugme birincil buyuk" id="tkKodDugme" value="kod" disabled><span class="etiket">Accept the offer</span></button>
+    </section>
+  </form>
+</dialog>
+
+<!-- ===================== TRANSACTION RECORD ===================== -->
+<dialog class="levha kayit-levha" id="islemLevha" aria-labelledby="islemBaslik">
+  <form method="dialog" class="levha-ic">
+    <header class="levha-ust"><h2 id="islemBaslik" tabindex="-1">Transaction</h2><button class="ikon-dugme" aria-label="Close"><svg class="ik"><use href="#i-kapat"/></svg></button></header>
+    <div id="islemIcerik" class="islem-icerik"></div>
+  </form>
+</dialog>
+
+<!-- ===================== MINING SETTINGS ===================== -->
+<dialog class="levha" id="kazAyarLevha" aria-labelledby="kazAyarBaslik">
+  <form method="dialog" class="levha-ic">
+    <header class="levha-ust"><h2 id="kazAyarBaslik">Mining</h2><button class="ikon-dugme" aria-label="Close"><svg class="ik"><use href="#i-kapat"/></svg></button></header>
+    <label class="alan">
+      <span class="alan-ad">Processor cores <b class="sayac" id="cekirdekYazi">–</b></span>
+      <input type="range" id="cekirdekKaydir" min="1" max="4" step="1" value="2" class="kaydirici">
+      <span class="cekirdek-izgara" id="cekirdekIzgara" aria-hidden="true"></span>
+    </label>
+    <label class="satir-anahtar"><span><b>Start mining when I unlock</b><span>The wallet turns mining on by itself.</span></span><span class="anahtar"><input type="checkbox" id="kazOtomatik"><span class="anahtar-ray"></span></span></label>
+    <label class="satir-anahtar masaustu-yalniz"><span><b>Mine when idle and plugged in</b><span>Starts after 2 minutes without keyboard or mouse. Stops the moment you come back, and never runs on battery.</span></span><span class="anahtar"><input type="checkbox" id="kazBosta"><span class="anahtar-ray"></span></span></label>
+    <p class="alan-ipucu">The whole network finds a block about every 30 seconds. More cores give you a bigger share of the blocks and make the computer work harder.</p>
+  </form>
+</dialog>
+
+<!-- ===================== PRIVACY ===================== -->
+<dialog class="levha genis" id="kalkanLevha" aria-labelledby="kalkanBaslik">
+  <form method="dialog" class="levha-ic">
+    <header class="levha-ust"><h2 id="kalkanBaslik">What stays private</h2><button class="ikon-dugme" aria-label="Close"><svg class="ik"><use href="#i-kapat"/></svg></button></header>
+    <p class="kapi-alt">Your wallet seals a payment before it leaves this computer. A mathematical proof shows the network it follows the rules, without opening it.</p>
+    <div id="kalkanSahne" aria-hidden="true"></div>
+    <ul class="kalkan-liste">
+      <li class="acik"><svg class="ik"><use href="#i-tamam"/></svg><div><b>Amounts hidden</b><span>Nobody can see how much you send.</span></div></li>
+      <li class="acik"><svg class="ik"><use href="#i-tamam"/></svg><div><b>Sender and receiver hidden</b><span>The chain only holds sealed notes.</span></div></li>
+      <li class="acik"><svg class="ik"><use href="#i-tamam"/></svg><div><b>Quantum-resistant lock</b><span>Your address stays closed to future computers too.</span></div></li>
+      <li class="bekliyor" id="kalkanTor"><svg class="ik"><use href="#i-saat"/></svg><div><b>Private connection (Tor)</b><span></span></div></li>
+      <li class="genel"><svg class="ik"><use href="#i-goz"/></svg><div><b>What stays public</b><span>That an address was turned on, when each block came, and how many payments it holds. Your internet provider can see that you use Tor.</span></div></li>
+    </ul>
+  </form>
+</dialog>
+
+<!-- ===================== IDLE MINING PROMPT (desktop, first run) ===================== -->
+<dialog class="levha" id="bostaLevha" aria-labelledby="bostaBaslik">
+  <div class="levha-ic">
+    <header class="levha-ust"><h2 id="bostaBaslik" tabindex="-1" autofocus>Mine while you're away?</h2></header>
+    <p class="kapi-alt">When this computer sits idle and plugged in, Orko can mine blocks and earn you rewards. It stops the moment you touch the keyboard or mouse, and never runs on battery. The more people mine, the harder it is for any one group to control the network.</p>
+    <div class="kapi-eylem">
+      <button type="button" class="dugme birincil buyuk" id="bostaEvet">Yes, mine when idle<span class="oneri">Recommended</span></button>
+      <button type="button" class="dugme ikincil buyuk" id="bostaHayir">Not now</button>
+    </div>
+    <p class="alan-ipucu bosta-ipucu">You can change this any time in Mining settings.</p>
+  </div>
+</dialog>
+
+<!-- ===================== SETTINGS ===================== -->
+<dialog class="levha" id="ayarLevha" aria-labelledby="ayarBaslik">
+  <form method="dialog" class="levha-ic" id="ayarForm">
+    <header class="levha-ust"><h2 id="ayarBaslik">Settings</h2><button class="ikon-dugme" value="iptal" formnovalidate aria-label="Close"><svg class="ik"><use href="#i-kapat"/></svg></button></header>
+    <label class="satir-anahtar"><span><b>Hide balance when the app opens</b><span>It also hides when the app goes to the background.</span></span><span class="anahtar"><input type="checkbox" id="ayarGizle"><span class="anahtar-ray"></span></span></label>
+    <label class="satir-anahtar"><span><b>Reduce motion</b><span>Records and bars appear at once, without movement.</span></span><span class="anahtar"><input type="checkbox" id="ayarSakin"><span class="anahtar-ray"></span></span></label>
+    <div class="ayar-blok">
+      <b>Show my 24 words</b>
+      <span>Enter your password to check your backup.</span>
+      <div class="satir"><input type="password" id="ayarParola" placeholder="Password" autocomplete="current-password" aria-label="Password"><button type="button" class="dugme ikincil" id="ayarKelimeGoster">Show</button></div>
+      <p class="hata" id="ayarHata" role="alert"></p>
+      <ol class="kelimeler kucuk" id="ayarKelimeler" hidden></ol>
+    </div>
+    <button type="button" class="dugme ikincil buyuk" id="kilitleDugme"><svg class="ik"><use href="#i-kilit"/></svg>Lock wallet</button>
+  </form>
+</dialog>
+
+<script src="sahte.js"></script>
+<script src="ortak.js"></script>
+<script src="kayit.js"></script>
+<script src="gizlilik.js"></script>
+<script src="uygulama.js"></script>
+<script src="takas.js"></script>
+<script src="bloklar.js"></script>
+<script src="sayfalar.js"></script>
+</body>
+</html>
