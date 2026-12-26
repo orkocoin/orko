@@ -1,5 +1,7 @@
 # Orko
 
+[![test](https://github.com/orkocoin/orko/actions/workflows/test.yml/badge.svg)](https://github.com/orkocoin/orko/actions/workflows/test.yml)
+
 Private money that stays private: a proof-of-work cryptocurrency in which every payment hides sender, receiver and amount, ownership is proven with a zero-knowledge STARK, and payments are encrypted with ML-KEM-1024 + X25519. Nodes talk over Tor. There is no premine and no developer share.
 
 **Status:** test networks only. There is no main network and no coin with value. The spend circuit has not had an outside audit yet; do not use Orko for anything you cannot afford to lose.
@@ -58,7 +60,9 @@ sha256sum -c SHA256SUMS
 
 ## Security
 
-Please report vulnerabilities privately, not in public issues. A private security contact will be published together with the public repository. Until then, the spend circuit (`crates/kanit`) and the swap lock rules are the most valuable places to look.
+Please report vulnerabilities privately through the repository's **Security** tab ("Report a vulnerability"), never in public issues. See [SECURITY.md](SECURITY.md). The spend circuit (`crates/kanit`) and the swap lock rules are the most valuable places to look.
+
+Contributions: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Licence
 
