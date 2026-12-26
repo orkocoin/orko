@@ -59,42 +59,45 @@ impl core::fmt::Display for Hata {
     fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
         use wh_cuzdan::Hata as C;
         let s = match self {
-            Hata::Io(e) => return write!(f, "Dosya ya da bağlantı hatası: {e}"),
-            Hata::Depo(wh_depo::Hata::Kilitli) => "Bu klasör başka bir Orko programında açık.",
-            Hata::Depo(e) => return write!(f, "Zincir kaydı hatası: {e:?}"),
-            Hata::BaskaAg => "Bu klasör başka bir ağa ait. Başka bir klasör seçin.",
-            Hata::CuzdanVar => "Bu klasörde zaten bir cüzdan var.",
-            Hata::CuzdanYok => "Bu klasörde cüzdan yok.",
-            Hata::CuzdanKapali => "Önce cüzdanı açın.",
-            Hata::CuzdanAcik => "Cüzdan zaten açık.",
+            Hata::Io(e) => return write!(f, "File or connection error: {e}"),
+            Hata::Depo(wh_depo::Hata::Kilitli) => "This folder is already open in another Orko program.",
+            Hata::Depo(e) => return write!(f, "Chain storage error: {e:?}"),
+            Hata::BaskaAg => "This folder belongs to a different network. Choose another folder.",
+            Hata::CuzdanVar => "There is already a wallet in this folder.",
+            Hata::CuzdanYok => "There is no wallet in this folder.",
+            Hata::CuzdanKapali => "Open the wallet first.",
+            Hata::CuzdanAcik => "The wallet is already open.",
             Hata::DefterYok => {
-                "Bekleyen ödemelerin kaydı okunamıyor. Aynı parayı iki kez göndermemek için cüzdan açılmadı."
+                "The record of pending payments can't be read, so the wallet was not opened: a payment could go out twice."
             }
-            Hata::Esitlenmedi => "Düğüm henüz ağla eşitlenmedi. Birazdan yeniden deneyin.",
+            Hata::Esitlenmedi => "The node has not caught up with the network yet. Try again in a moment.",
             Hata::Yazilamadi(e) => {
-                return write!(f, "Ödeme kaydı diske yazılamadı ({e}). Hiçbir şey gönderilmedi, para yerinde.")
+                return write!(f, "The payment could not be saved to disk ({e}). Nothing was sent; your coins are still here.")
             }
-            Hata::KayitVar => "Adres zaten kayıtlı ya da kaydı sürüyor.",
-            Hata::PlanVar => "Başka bir ödeme hazırlanıyor. O gittikten sonra deneyin.",
-            Hata::Durdu => "Düğüm durdu.",
+            Hata::KayitVar => "The address is already registered, or its registration is under way.",
+            Hata::PlanVar => "Another payment is being prepared. Try again after it goes out.",
+            Hata::Durdu => "The node has stopped.",
             Hata::Cuzdan(c) => match c {
-                C::AdresGecersiz => "Adres hatalı. Bir harfi eksik ya da yanlış olabilir.",
-                C::AdresKayitsiz => "Bu adres ağda kayıtlı değil. Alıcı önce adresini kaydetmeli.",
-                C::KelimeSayisi => "24 kelime girilmeli.",
-                C::KelimeGecersiz => "Kelimelerden biri yanlış ya da sırası hatalı.",
-                C::ParolaYanlis => "Parola yanlış.",
-                C::TutarSifir => "Tutar geçersiz.",
-                C::NotUzun => "Not çok uzun (en çok 128 bayt).",
-                C::Yetersiz { .. } => "Harcanabilir bakiye yetmiyor.",
-                C::BirlestirmeGerekli => "Para çok sayıda küçük parçada. Önce 'birlestir' komutunu kullanın.",
-                C::EsitlenmemisCuzdan => "Cüzdan henüz zincire yetişmedi. Birazdan yeniden deneyin.",
-                C::ZatenZincirde => "Ödeme zincire girmiş; iptal edilemez.",
-                C::GonderimYok => "Böyle bir gönderim yok.",
-                C::AgBolunmus => "Ağ bölünmüş görünüyor. Güvenliğiniz için yeni ödeme durduruldu.",
+                C::AdresGecersiz => "Invalid address. A character may be missing or wrong.",
+                C::AdresKayitsiz => "This address is not registered on the network yet. The recipient must register it first.",
+                C::KelimeSayisi => "Enter all 24 words.",
+                C::KelimeGecersiz => "One of the words is wrong or out of order.",
+                C::ParolaYanlis => "Wrong password.",
+                C::TutarSifir => "Invalid amount.",
+                C::NotUzun => "The note is too long (at most 128 bytes).",
+                C::Yetersiz { .. } => "Not enough spendable balance.",
+                C::BirlestirmeGerekli => "Your coins are in too many small pieces. Run 'merge' first.",
+                C::EsitlenmemisCuzdan => "The wallet has not caught up with the chain yet. Try again in a moment.",
+                C::ZatenZincirde => "The payment is already in a block; it can't be cancelled.",
+                C::GonderimYok => "There is no such payment.",
+                C::AgBolunmus => "The network looks split. New payments are paused for your safety.",
                 C::ZarfBudanmis => {
-                    "Eski ödeme kayıtları bu düğümde silinmiş. Cüzdanın bir arşiv düğümünde taranması gerekir."
+                    "Old payment data was deleted on this node. The wallet must be scanned on an archive node."
                 }
-                e => return write!(f, "Cüzdan hatası: {e:?}"),
+                C::KilitYok => "No swap lock in this wallet matches that secret.",
+                C::SirYanlis => "That secret does not open this lock.",
+                C::IadeGecersiz => "The lock's refund time must be in the future and at most two weeks away.",
+                e => return write!(f, "Wallet error: {e:?}"),
             },
         };
         f.write_str(s)

@@ -30,7 +30,13 @@ jobs:
         run: cargo test --release --workspace --exclude wh-uygulama --locked
       - name: Tests (desktop app)
         if: matrix.os == 'windows-latest'
-        run: cargo test --release -p wh-uygulama --locked
+        shell: bash
+        # Tor is not in the source; release builds bundle the official signed program.
+        # The app's tests do not start Tor, so a placeholder satisfies the bundler.
+        run: |
+          mkdir -p araclar/tor/tor araclar/tor/docs
+          touch araclar/tor/tor/tor.exe araclar/tor/docs/placeholder
+          cargo test --release -p wh-uygulama --locked
       - name: Clippy
         if: matrix.os == 'ubuntu-latest'
         run: cargo clippy --workspace --exclude wh-uygulama --all-targets --locked -- -D warnings

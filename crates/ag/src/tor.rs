@@ -89,7 +89,7 @@ fn surec_dene(program: &Path, klasor: &Path, acilis: &Acilis) -> io::Result<(Chi
         komut.creation_flags(0x0800_0000);
     }
     let mut surec = komut.spawn()?;
-    let cikti = surec.stdout.take().ok_or_else(|| hata("tor çıktısı yok"))?;
+    let cikti = surec.stdout.take().ok_or_else(|| hata("no output from tor"))?;
     let (tx, rx) = channel::<String>();
     std::thread::spawn(move || {
         // Çıktı hep okunur (boru dolup Tor tıkanmasın); ilk satırlar açılışı izlemek için.
@@ -129,9 +129,9 @@ fn surec_dene(program: &Path, klasor: &Path, acilis: &Acilis) -> io::Result<(Chi
         let _ = surec.kill();
         let _ = surec.wait();
         if kendi_cikti && bas.elapsed() < Duration::from_secs(10) {
-            return Err(io::Error::new(io::ErrorKind::ResourceBusy, "Tor hemen kapandı (veri klasörü kilitli olabilir)"));
+            return Err(io::Error::new(io::ErrorKind::ResourceBusy, "Tor exited at once (its data folder may be locked)"));
         }
-        return Err(hata("Tor açılmadı (zaman aşımı ya da program hatası)"));
+        return Err(hata("Tor did not start (timeout or program error)"));
     };
     Ok((surec, socks))
 }
@@ -192,7 +192,7 @@ impl Tor {
                 }
                 std::thread::sleep(Duration::from_millis(100));
             }
-            Some(ad.ok_or_else(|| hata("onion adresi okunamadı"))?)
+            Some(ad.ok_or_else(|| hata("could not read the onion address"))?)
         } else {
             None
         };
@@ -236,10 +236,10 @@ impl Tor {
 
     /// SOCKS5 ile bağlanır. Aynı `kimlik` aynı devreyi, farklı `kimlik` ayrı devreyi kullanır.
     fn socks_baglan(&self, adres: &str, kimlik: &str) -> io::Result<Baglanti> {
-        let (host, port) = adres.rsplit_once(':').ok_or_else(|| hata("adres host:port olmalı"))?;
+        let (host, port) = adres.rsplit_once(':').ok_or_else(|| hata("address must be host:port"))?;
         let port: u16 = port.parse().map_err(|_| hata("port"))?;
         if host.len() > 255 || kimlik.len() > 255 {
-            return Err(hata("adres çok uzun"));
+            return Err(hata("address too long"));
         }
         let mut s = TcpStream::connect(("127.0.0.1", self.socks.load(Ordering::SeqCst)))?;
         s.set_read_timeout(Some(SOCKS_SURESI))?;
@@ -248,7 +248,7 @@ impl Tor {
         let mut c = [0u8; 2];
         s.read_exact(&mut c)?;
         if c != [5, 2] {
-            return Err(hata("SOCKS yöntemi"));
+            return Err(hata("SOCKS method rejected"));
         }
         let mut v = vec![1, kimlik.len() as u8];
         v.extend_from_slice(kimlik.as_bytes());
@@ -267,7 +267,7 @@ impl Tor {
         let mut b = [0u8; 4];
         s.read_exact(&mut b)?;
         if b[0] != 5 || b[1] != 0 {
-            return Err(hata(format!("SOCKS bağlantı reddedildi ({})", b[1])));
+            return Err(hata(format!("SOCKS connection refused ({})", b[1])));
         }
         let kalan = match b[3] {
             1 => 4,
@@ -277,7 +277,7 @@ impl Tor {
                 s.read_exact(&mut n)?;
                 n[0] as usize
             }
-            _ => return Err(hata("SOCKS yanıtı")),
+            _ => return Err(hata("bad SOCKS reply")),
         };
         let mut atla = vec![0u8; kalan + 2];
         s.read_exact(&mut atla)?;
@@ -298,7 +298,7 @@ impl Tor {
     /// düğümle yeniden denenir. Başarılı olunan düğümün adresini döndürür.
     pub fn tek_seferlik_yay(&self, adresler: &[String], ag: [u8; 4], mesajlar: &[Mesaj]) -> io::Result<String> {
         if adresler.is_empty() {
-            return Err(hata("bilinen düğüm yok"));
+            return Err(hata("no known nodes"));
         }
         let mut son = hata("denenmedi");
         for _ in 0..YAYIN_DENEME {

@@ -39,7 +39,7 @@ cargo build --release -p wh-dugum     # the node: target/release/orko
 
 The node and the app look for Tor next to the program, or at `araclar/tor/tor/tor(.exe)` while developing. Download the official Tor expert bundle and check its signature before using it.
 
-The release page also has ready-made Linux node programs (`orko-linux-x86_64`, `orko-linux-aarch64`). Run `./orko-linux-x86_64 --tor /path/to/tor` with the `tor` program from the official expert bundle; `--help` lists all options. The node's command-line text is still in Turkish; an English version is planned.
+The release page also has ready-made Linux node programs (`orko-linux-x86_64`, `orko-linux-aarch64`). Run `./orko-linux-x86_64 --tor /path/to/tor` with the `tor` program from the official expert bundle; `--help` lists all options; type `help` at the prompt for wallet and mining commands.
 
 Desktop app:
 

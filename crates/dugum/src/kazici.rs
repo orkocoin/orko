@@ -82,7 +82,7 @@ impl Ortak {
             }
             *k = Some((*anahtar, self.kaynak_kur(anahtar)?));
         }
-        let hata = |e| format!("RandomX makinesi kurulamadı ({e:?})");
+        let hata = |e| format!("Could not start RandomX ({e:?})");
         match &k.as_ref().expect("kuruldu").1 {
             Kaynak::Test => Ok(Motor::Test),
             Kaynak::Hafif(o) => Makine::hafif(o.clone()).map(Motor::Rx).map_err(hata),
@@ -95,7 +95,7 @@ impl Ortak {
         if kip == Kip::Test {
             return Ok(Kaynak::Test);
         }
-        let yok = |_| "Kazım için bellek yetmiyor (256 MB gerekir).".to_string();
+        let yok = |_| "Not enough memory to mine (256 MB needed).".to_string();
         let o = match &self.paylasim {
             Some(h) => h.onbellek(anahtar).map_err(yok)?,
             None => Arc::new(Onbellek::yeni(anahtar).map_err(yok)?),

@@ -194,8 +194,8 @@ fn bes_dugum_birbirini_bulur_ve_esitlenir_eski_bloklar_diskten_sunulur() {
     assert_eq!(a.uclar().len(), 1, "hepsi aynı uçta olmalı");
     assert_eq!(a.d[4].z.yukseklik(), 40);
     // Adres yayılımı: herkes yalnız d0'ı biliyordu, şimdi birden çok eşe bağlı.
-    for i in 1..5 {
-        assert!(a.d[i].esler().len() >= 3, "d{i} yalnız {} eşe bağlı", a.d[i].esler().len());
+    for (i, d) in a.d.iter().enumerate().take(5).skip(1) {
+        assert!(d.esler().len() >= 3, "d{i} yalnız {} eşe bağlı", d.esler().len());
     }
     // Yeni blok bütün ağa yayılır.
     a.kaz(3, &madenci);

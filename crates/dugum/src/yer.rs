@@ -291,7 +291,7 @@ impl Yer {
                 self.hata = None;
                 if self.c.yukseklik().abs_diff(self.son_kayit) >= KAYIT_ARALIGI {
                     if let Err(e) = self.taramayi_yaz() {
-                        self.hata = Some(format!("Cüzdan kaydı diske yazılamıyor: {e}"));
+                        self.hata = Some(format!("The wallet file cannot be written to disk: {e}"));
                     }
                 }
                 if uca_vardi && hazir {
