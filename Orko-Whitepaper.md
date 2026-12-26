@@ -236,7 +236,7 @@ The wallet file is encrypted with Argon2id and ChaCha20-Poly1305. Every payment 
 
 ## 15. Open source and verification
 
-- **Licence.** Orko's code is released under the **BSD 3-Clause licence**. Anyone may use, study, change and redistribute it, including commercially. Bundled third-party parts keep their own licences: Tor (BSD-3 and GPL-3 parts, shipped as a separate program with its licence and source link), RandomX (BSD-3), and the app's fonts (SIL Open Font Licence).
+- **Licence.** Orko's code is released under the **BSD 3-Clause licence** and developed in the open at https://github.com/orkocoin/orko. Anyone may use, study, change and redistribute it, including commercially. Bundled third-party parts keep their own licences: Tor (BSD-3 and GPL-3 parts, shipped as a separate program with its licence and source link), RandomX (BSD-3), and the app's fonts (SIL Open Font Licence).
 - **Signed releases.** Every release lists the SHA-256 of each file in a `SHA256SUMS` file, signed with the Orko release key (Ed25519, fingerprint `SHA256:QcSfqRYBJcHVxYhbas9vOEiRY6BYoGDHXbM+lDja4pY`). Anyone can check a download with `ssh-keygen -Y verify`.
 - **Tests anyone can run.** The source includes the attack tests used during development: forged and mutated proofs, double spends, wrong lock branches, early refunds, malformed network messages, and Bitcoin swap scripts checked against Bitcoin Core's own script verifier.
 - **Reproducible builds** (*planned*). The goal is that anyone who builds the same source gets byte-for-byte the same program as the published release.
@@ -263,7 +263,7 @@ The wallet file is encrypted with Argon2id and ChaCha20-Poly1305. Every payment 
 
 1. Private trial networks. **Done:** desktop app, mining, payments, Tor, Dandelion++, locked notes and swaps with Bitcoin, signed releases.
 2. Fuzz testing of the network and consensus code. **First round done:** 30,000 mutated proofs and 2 million malformed network inputs, all rejected without a crash.
-3. Open-source release of the full code. **Done:** BSD 3-Clause licence; the source archive is published with the signed release files.
+3. Open-source release of the full code. **Done:** BSD 3-Clause licence, public repository at https://github.com/orkocoin/orko, and a source archive in the signed release files.
 4. A public test network with seed nodes and the same difficulty rules as main network.
 5. End-to-end swaps on Bitcoin testnet between independent users, and the shared offer board.
 6. Snapshot joining, the light wallet and the viewing key.

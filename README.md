@@ -4,6 +4,8 @@ Private money that stays private: a proof-of-work cryptocurrency in which every 
 
 **Status:** test networks only. There is no main network and no coin with value. The spend circuit has not had an outside audit yet; do not use Orko for anything you cannot afford to lose.
 
+Source: https://github.com/orkocoin/orko
+
 See the whitepaper ([`Orko-Whitepaper.md`](Orko-Whitepaper.md)) for the design.
 
 ## Layout
