@@ -1,6 +1,6 @@
 #!/bin/sh
 # systemd'nin çağırdığı başlatıcı: /etc/orko-dugum/orko.env'deki ayarları seçeneklere çevirir.
-#   ORKO_AG=test                 Orko ortak test ağı (15 Ocak 2027'den sonra)
+#   ORKO_AG=test                 Orko ortak test ağı
 #   ORKO_AG=yerel                prova ağı; ORKO_BASLANGIC=<başlangıç zamanı> şart
 #   ORKO_ESLER="a.onion:9333 b.onion:9333"   bilinen diğer düğümler (isteğe bağlı)
 set -eu

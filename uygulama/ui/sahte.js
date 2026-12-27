@@ -85,9 +85,9 @@
   const parolaBak = (p) => { if (p.length < 8) throw "Wrong password."; };
   const basladi = Date.now();
   const komut = {
-    baslangic: () => ({ kasa_var: s.kasa, acik: s.acik, masaustu: !q.has("mobil"), onceki_var: !!s.onceki }),
-    yeni_ag: () => { s.onceki = { kasa: s.kasa }; s.kasa = false; },
-    test_agina_gec: () => { throw "The Orko test network opens on 15 January 2027. Until then, use a test network of your own or a join code."; },
+    baslangic: () => ({ kasa_var: s.kasa, acik: s.acik, masaustu: !q.has("mobil"), onceki_var: !!s.onceki, test_aginda: !!s.test }),
+    yeni_ag: () => { s.onceki = { kasa: s.kasa }; s.kasa = false; s.test = false; },
+    test_agina_gec: () => { s.onceki = { kasa: s.kasa }; s.kasa = false; s.test = true; },
     onceki_aga_don: () => { if (!s.onceki) throw "There is no earlier network on this computer."; const k = s.kasa; s.kasa = s.onceki.kasa; s.onceki = { kasa: k }; },
     dugum_yeniden: ({ cevrimdisi }) => { s.hal = "aciliyor"; s.yuzde = 0; s.cevrimdisi = cevrimdisi; s.acik = false; s.kaz = false; },
     aga_katil: ({ kod }) => { if (!/^((orko|whitehush):)?\d+@.+\.onion:\d+$/.test(kod.trim())) throw "This is not a valid join code. Copy it again from the other computer."; s.kasa = false; },

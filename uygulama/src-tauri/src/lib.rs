@@ -46,11 +46,13 @@ struct Baslangic {
     acik: bool,
     /// Yeni deneme ağından önceki ağa dönülebilir.
     onceki_var: bool,
+    /// Orko ortak test ağında: "test ağına katıl" gizlenir.
+    test_aginda: bool,
 }
 
 #[tauri::command]
 async fn baslangic(s: State<'_, Paylasilan>) -> Result<Baslangic, String> {
-    arkada(s, |m| Ok(Baslangic { kasa_var: m.kasa_var(), masaustu: cfg!(desktop), acik: m.acik(), onceki_var: m.onceki_var() })).await
+    arkada(s, |m| Ok(Baslangic { kasa_var: m.kasa_var(), masaustu: cfg!(desktop), acik: m.acik(), onceki_var: m.onceki_var(), test_aginda: m.test_aginda() })).await
 }
 
 #[tauri::command]

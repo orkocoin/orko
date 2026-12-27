@@ -24,7 +24,7 @@ fn simdi_sn() -> u64 {
     std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_secs())
 }
 
-/// "The Orko test network opens on 15 January 2027." (UTC tarih, takvim hesabı elle.)
+/// "The Orko test network opens on 27 December 2026." (UTC tarih, takvim hesabı elle.)
 fn test_henuz_yok(k: &AgKurallari) -> String {
     let gun = (k.genesis_zaman / 86_400) as i64 + 719_468;
     let era = gun.div_euclid(146_097);
@@ -295,10 +295,14 @@ impl Motor {
     }
 
     /// Açık ağın klasörü. Ad ayar dosyasından gelir; yalnız düz bir klasör adı kabul edilir.
+    /// Ayar yoksa: eski kurulumda yerel deneme ağı sürer, yeni kurulum Orko test ağında açılır.
     pub fn ag_klasoru(&self) -> PathBuf {
         let ad = al(&self.ayar).ag.clone();
         let ad = ad.filter(|a| !a.is_empty() && a.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'-'));
-        self.kok.join(ad.unwrap_or_else(|| "yerel".into()))
+        self.kok.join(ad.unwrap_or_else(|| {
+            let test_hazir = !TEST_TOHUMLARI.is_empty() && AgKurallari::test().genesis_zaman <= simdi_sn();
+            if test_hazir && !self.kok.join("yerel").exists() { TEST_KLASORU } else { "yerel" }.into()
+        }))
     }
 
     fn ayar_degistir(&self, f: impl FnOnce(&mut CihazAyari)) -> Sonuc<()> {
@@ -492,6 +496,10 @@ impl Motor {
         Ok(())
     }
 
+    pub fn test_aginda(&self) -> bool {
+        self.ag_klasoru().file_name().is_some_and(|a| a == TEST_KLASORU)
+    }
+
     pub fn onceki_var(&self) -> bool {
         al(&self.ayar).onceki_ag.as_ref().is_some_and(|o| self.kok.join(o).join("baslangic.txt").exists())
     }
@@ -525,6 +533,10 @@ impl Motor {
     /// Bu ağın katılma kodu (Tor adresi varsa).
     pub fn katilma_kodu(&self) -> Sonuc<Option<String>> {
         let d = cevir(self.program()?.durum())?;
+        if self.test_aginda() {
+            // Test ağına herkes kodsuz katılır; adres yalnız "eş ekle" için işe yarar.
+            return Ok(d.adres);
+        }
         let z = dosya::oku(&self.ag_klasoru().join("baslangic.txt")).ok().flatten().unwrap_or_default();
         Ok(d.adres.map(|a| format!("orko:{}@{a}", String::from_utf8_lossy(&z).trim())))
     }
@@ -757,7 +769,7 @@ mod testler {
     #[test]
     fn test_agi_tarihi_dogru_yazilir() {
         let m = super::test_henuz_yok(&super::AgKurallari::test());
-        assert!(m.contains("15 January 2027"), "{m}");
+        assert!(m.contains("27 December 2026"), "{m}");
         let k = super::AgKurallari { genesis_zaman: 951_782_400, ..super::AgKurallari::test() }; // 29 Şubat 2000
         assert!(super::test_henuz_yok(&k).contains("29 February 2000"));
     }
@@ -784,7 +796,22 @@ mod testler {
         eski_klasorleri_sil("wh3-uygulama-");
         let k = std::env::temp_dir().join(format!("wh3-uygulama-{ad}-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&k);
+        // Eski kurulum gibi: yerel deneme ağında açılır (yeni kurulum test ağında açılırdı).
+        std::fs::create_dir_all(k.join("yerel")).unwrap();
         k
+    }
+
+    #[test]
+    fn yeni_kurulum_test_aginda_eski_kurulum_yerelde_acilir() {
+        let k = klasor("varsayilan");
+        std::fs::remove_dir_all(k.join("yerel")).unwrap();
+        let m = Motor::ac(k.clone(), DENEME);
+        assert!(m.test_aginda());
+        m.kapat();
+        let k = klasor("eski");
+        let m = Motor::ac(k.clone(), DENEME);
+        assert!(!m.test_aginda() && m.ag_klasoru().ends_with("yerel"));
+        m.kapat();
     }
 
     fn bekle(ne: &str, mut f: impl FnMut() -> bool) {

@@ -4,7 +4,7 @@
 
 Private money that stays private: a proof-of-work cryptocurrency in which every payment hides sender, receiver and amount, ownership is proven with a zero-knowledge STARK, and payments are encrypted with ML-KEM-1024 + X25519. Nodes talk over Tor. There is no premine and no developer share.
 
-**Status:** test networks only. There is no main network and no coin with value. The spend circuit has not had an outside audit yet; do not use Orko for anything you cannot afford to lose.
+**Status:** public test network open since 27 December 2026 (the desktop app joins it by itself). There is no main network and no coin with value. The spend circuit has not had an outside audit yet; do not use Orko for anything you cannot afford to lose.
 
 Source: https://github.com/orkocoin/orko
 
@@ -39,7 +39,7 @@ cargo build --release -p wh-dugum     # the node: target/release/orko
 
 The node and the app look for Tor next to the program, or at `araclar/tor/tor/tor(.exe)` while developing. Download the official Tor expert bundle and check its signature before using it.
 
-The release page also has ready-made Linux node programs (`orko-linux-x86_64`, `orko-linux-aarch64`). Run `./orko-linux-x86_64 --tor /path/to/tor` with the `tor` program from the official expert bundle; `--help` lists all options; type `help` at the prompt for wallet and mining commands.
+The release page also has ready-made Linux node programs (`orko-linux-x86_64`, `orko-linux-aarch64`). Run `./orko-linux-x86_64 --network test --tor /path/to/tor` to join the public test network, with the `tor` program from the official expert bundle; `--help` lists all options; type `help` at the prompt for wallet and mining commands.
 
 Desktop app:
 

@@ -8,7 +8,7 @@ default-members = ["crates/temel", "crates/kanit", "crates/zincir", "crates/rand
 edition = "2021"
 license = "BSD-3-Clause"
 publish = false
-version = "0.1.0"
+version = "0.2.0"
 
 [workspace.dependencies]
 blake3 = "1.8"

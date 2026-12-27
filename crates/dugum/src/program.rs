@@ -165,8 +165,11 @@ pub fn tor_bul() -> PathBuf {
 
 /// Orko ortak test ağının sabit buluşma düğümleri (`.onion:9333`). Yeni kurulan program ilk
 /// bunlara bağlanır, sonra eşlerden başka adresler öğrenir. Sunucular yalnız tanıştırır ve zinciri
-/// saklar; her blok yine her düğümde denetlenir. Sunucular kurulunca doldurulur.
-pub const TEST_TOHUMLARI: &[&str] = &[];
+/// saklar; her blok yine her düğümde denetlenir.
+pub const TEST_TOHUMLARI: &[&str] = &[
+    // Oracle (27 Aralık 2026).
+    "3d3yjfttluhrotgi7ykf2g2kfsnnkivpiennwdqoig7vv74dvk5s7byd.onion:9333",
+];
 
 /// Başlangıcı bu andan (23 Aralık 2026) sonra olan yerel deneme ağları göreli zorluk kipinde çalışır.
 pub const GORELI_KIP_BASLANGICI: u64 = 1_798_055_600;

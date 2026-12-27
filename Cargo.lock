@@ -4790,7 +4790,7 @@ dependencies = [
 
 [[package]]
 name = "wh-ag"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "chacha20poly1305",
  "ml-kem",
@@ -4807,7 +4807,7 @@ dependencies = [
 
 [[package]]
 name = "wh-btc"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "bech32 0.12.0",
  "bitcoin",
@@ -4817,7 +4817,7 @@ dependencies = [
 
 [[package]]
 name = "wh-cuzdan"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "argon2",
  "bech32 0.12.0",
@@ -4835,7 +4835,7 @@ dependencies = [
 
 [[package]]
 name = "wh-depo"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "rand 0.10.5",
  "wh-cuzdan",
@@ -4846,7 +4846,7 @@ dependencies = [
 
 [[package]]
 name = "wh-dugum"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "ctrlc",
  "rand 0.10.5",
@@ -4864,7 +4864,7 @@ dependencies = [
 
 [[package]]
 name = "wh-kanit"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "p3-air",
  "p3-challenger",
@@ -4887,7 +4887,7 @@ dependencies = [
 
 [[package]]
 name = "wh-randomx"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "cc",
  "rand 0.10.5",
@@ -4898,14 +4898,14 @@ dependencies = [
 
 [[package]]
 name = "wh-temel"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "blake3",
 ]
 
 [[package]]
 name = "wh-uygulama"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "qrcode",
  "serde",
@@ -4926,7 +4926,7 @@ dependencies = [
 
 [[package]]
 name = "wh-zincir"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "primitive-types",
  "rand 0.10.5",

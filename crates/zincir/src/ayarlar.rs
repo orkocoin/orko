@@ -25,10 +25,10 @@ pub struct Kurallar {
     pub ilk_hedef: U256,
     /// En kolay hedef.
     pub hedef_siniri: U256,
-    /// 0: ASERT takvimi başlangıç bloğundan sayar (ana ve test ağı). 0 değilse göreli kip:
+    /// 0: ASERT takvimi başlangıç bloğundan sayar (ana ağ). 0 değilse göreli kip:
     /// her blok ebeveyninin hedefinden, ebeveyn ile dedesi arasındaki süreye göre ayarlanır ve
     /// bu süre en çok bu kadar saniye sayılır. Kapalı kalan bir ağ açılınca kaçırdığı blokları
-    /// yetiştirmek için hızlı blok basmaz (yalnız yerel deneme ağı).
+    /// yetiştirmek için hızlı blok basmaz (test ve yerel deneme ağı).
     pub bekleme_siniri: u64,
     pub azami_islem: usize,
     pub azami_kayit: usize,
@@ -97,8 +97,21 @@ impl Kurallar {
         }
     }
 
+    /// Ortak test ağı. Ana ağdan farkı zorluk kipi: göreli kip (bekleme en çok 10 dk, yarı ömür
+    /// 30 dk). Test ağında kazıcılar gelip gider; mutlak ASERT kapalı geçen saatleri saniyede bir
+    /// blokla yetiştirmeye çalışırdı. Başlangıç zorluğu 8192 deneme: 12 iş parçacıklı bir masaüstü
+    /// hafif kipte (~385 deneme/sn) ~20 sn'de blok bulur, ağ birkaç saatte 30 sn'ye oturur.
     pub fn test() -> Self {
-        Self { ag: Ag::Test, ag_kimligi: *b"WH3T", ilk_hedef: U256::MAX >> 12, ..Self::ana() }
+        Self {
+            ag: Ag::Test,
+            ag_kimligi: *b"WH3T",
+            // 27 Aralık 2026 00:00 UTC.
+            genesis_zaman: 1_798_329_600,
+            ilk_hedef: U256::MAX >> 13,
+            yari_omur: 1800,
+            bekleme_siniri: 600,
+            ..Self::ana()
+        }
     }
 
     pub fn yerel() -> Self {

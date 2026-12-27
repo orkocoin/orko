@@ -162,6 +162,8 @@ The secret must be exactly 32 bytes on both chains, so neither side can claim wi
 | Reward maturity | 100 blocks |
 | Proof of work | RandomX; the key changes every 2,048 blocks |
 
+**Test network difficulty.** The public test network keeps every rule above except one. Its miners come and go, and absolute ASERT would answer hours of downtime with a burst of near-instant blocks. So each test block adjusts from its parent's difficulty instead, by the time since the previous block (half-life 30 minutes, gaps counted up to 10 minutes). Main network keeps ASERT.
+
 Thirty-second blocks are a deliberate compromise. A block needs a few seconds to cross the network, including slow phone connections. Shorter blocks would produce more stale blocks, and stale blocks favour large miners.
 
 **A header proves its own work** (`RandomX(key, header) ≤ target`), so a new node can download and check all headers before it downloads any blocks.
@@ -264,7 +266,7 @@ The wallet file is encrypted with Argon2id and ChaCha20-Poly1305. Every payment 
 1. Private trial networks. **Done:** desktop app, mining, payments, Tor, Dandelion++, locked notes and swaps with Bitcoin, signed releases.
 2. Fuzz testing of the network and consensus code. **First round done:** 30,000 mutated proofs and 2 million malformed network inputs, all rejected without a crash.
 3. Open-source release of the full code. **Done:** BSD 3-Clause licence, public repository at https://github.com/orkocoin/orko, and a source archive in the signed release files.
-4. A public test network with seed nodes and the same difficulty rules as main network.
+4. A public test network with seed nodes. **Started 27 December 2026** with one seed node; a second is being set up. Difficulty there adjusts block by block (section 9).
 5. End-to-end swaps on Bitcoin testnet between independent users, and the shared offer board.
 6. Snapshot joining, the light wallet and the viewing key.
 7. Reproducible builds.

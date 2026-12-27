@@ -64,6 +64,7 @@
     if (ad === "kapi") ad = kapiAna();
     document.body.dataset.ekran = "kapi";
     $$(".kapi-ekran").forEach((s) => s.classList.toggle("aktif", s.dataset.ad === ad));
+    $$(".test-agi").forEach((b) => (b.hidden = !!(WH.bilgi && WH.bilgi.test_aginda)));
     if (ad === "karsilama") { kapiKristali($("#kapiKristal")); $("#oncekiAg").hidden = !(WH.bilgi && WH.bilgi.onceki_var); }
     if (ad === "ac") kapiKristali($("#acKristal"));
     const ilk = $(`.kapi-ekran[data-ad="${ad}"] input, .kapi-ekran[data-ad="${ad}"] textarea`);
